@@ -105,7 +105,7 @@ function draw(force){
   if(!S)return;if(me&&!P(me))me=0;
   $('moi').innerHTML='<option value="">Je suis…</option>'+[...S.people].sort((a,b)=>a.name.localeCompare(b.name,'fr')).map(p=>`<option value="${p.id}"${p.id===me?' selected':''}>${esc(p.name)}</option>`).join('');
   const p=P(me),l=p&&load(me),g=goal();
-  $('score').innerHTML=!p?'Choisis ton prénom pour commencer.':p.kid?`<b>${pl(S.tasks.filter(t=>t.who.some(w=>w.id===me)).length,'coup')} de main</b>, merci ${esc(p.name)} !`:`<b>${l} sur ${pl(g,'point')}</b> ${l>=g?', ta part est faite':', encore '+(g-l)}<div class="bar"><i style="width:${Math.min(100,g?l/g*100:0)}%"></i></div>`;
+  $('score').innerHTML=!p?'Choisis ton prénom pour commencer.':p.kid?`<b>${pl(S.tasks.filter(t=>t.who.some(w=>w.id===me)).length,'coup')} de main</b>, merci ${esc(p.name)} !`:`<b>${l} sur ${pl(g,'point')}</b>${l>=g?', ta part est faite':', encore '+(g-l)}<div class="bar"><i style="width:${Math.min(100,g?l/g*100:0)}%"></i></div>`;
   $('nav').innerHTML=[['moi','Mes tâches'],...D.map(d=>[d[0],d[1]]),['part','Partage'],['gerer','Gérer']].map(x=>`<button data-tab="${x[0]}" aria-pressed="${x[0]===tab}">${x[1]}</button>`).join('');
   // Ne pas effacer un formulaire en cours de saisie lors d'une mise à jour en arrière-plan.
   if(!force&&tab==='gerer'&&drawn==='gerer'&&($('pn').value||$('tn').value))return;
