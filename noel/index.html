@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Noël en famille : qui fait quoi</title>
+<meta property="og:title" content="Noël en famille : qui fait quoi">
+<meta property="og:description" content="Choisis ton prénom, prends quelques tâches, coche quand c'est fait.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0c12);--ink:light-dark(#2b1118,#f8e9ea);--soft:light-dark(#6d4e56,#cfaeb4);--line:light-dark(#ecdcdf,#47262f);--red:#a81230;--act:light-dark(#a81230,#ff9aa9);--gold:#ffc94d;--zone:light-dark(#fdf1f2,#2b141b);--ok:light-dark(#1f6b45,#86d6a8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400}
+.in{max-width:760px;margin:auto;padding-inline:16px}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}
+.main{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--red);color:#fff;padding:22px 0 20px}
+header h1{font-size:clamp(32px,9vw,46px)}header p{margin:6px 0 16px}
+.me{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.me select{background:#fff;color:#2b1118;border-color:#fff;font-weight:700;flex:1 1 190px}
+.score{flex:2 1 240px}.score b{color:var(--gold)}
+.bar{height:10px;border-radius:9px;background:#ffffff40;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .3s}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav button{flex:none;border-color:transparent;padding:6px 12px}
+nav button[aria-pressed=true]{background:var(--red);color:#fff}
+main{padding-block:20px 48px;min-height:55vh}
+main h2{font-size:30px}main h3{font-size:18px;margin:26px 0 4px}
+.sub{color:var(--soft);margin:6px 0 0}
+.t{padding:14px 0;border-bottom:1.5px solid var(--line)}
+.t .h{display:flex;gap:12px;justify-content:space-between;align-items:baseline}.t strong{font-size:17px}
+.t small{color:var(--soft);font-size:14px;white-space:nowrap}
+.t.fait strong{text-decoration:line-through;color:var(--soft)}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{min-height:44px;padding:4px 14px;border-radius:99px;background:var(--zone);border-color:transparent}
+.chip.moi{background:var(--gold);color:#2b1118}
+.libre{display:flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:99px;border:1.5px dashed var(--act);color:var(--act);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts select{max-width:190px;flex:0 1 auto}
+.ok{color:var(--ok)}
+.eq{display:grid;grid-template-columns:92px minmax(0,1fr) 34px;gap:10px;align-items:center;padding:6px 0}
+.eq div{height:20px;background:var(--zone);border-radius:6px;overflow:hidden}.eq i{display:block;height:100%;background:var(--red)}.eq.moi i{background:var(--gold)}.eq b{text-align:right}
+form,.box{background:var(--zone);border-radius:14px;padding:16px;margin-top:16px;display:grid;gap:10px}
+form h3,.box h3{margin:0}label{display:grid;gap:4px;font-size:15px}label.ck{display:flex;align-items:center;gap:10px}.ck input{min-height:0;width:22px;height:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box p{margin:0}
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(380px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1d0c12b0}
+dialog p{margin:0 0 16px;font-size:17px}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;max-width:420px;background:#2b1118;color:#fff;border:1px solid #ffffff40;border-radius:12px;padding:12px 16px;text-align:center;z-index:5}
+</style></head><body>
+<header><div class="in"><h1>Noël en famille</h1><p>Du mardi 22 au samedi 26 décembre. Chacun prend sa part, et tout le monde profite.</p>
+<div class="me"><select id="moi" aria-label="Je suis"><option value="">Je suis…</option></select><div class="score" id="score">Choisis ton prénom pour commencer.</div></div></div></header>
+<nav aria-label="Jours"><div class="in" id="nav"></div></nav>
+<main class="in" id="main"><p class="sub">Chargement…</p></main>
+<dialog id="dlg"><p id="dtxt"></p><div class="acts"><button class="main" id="oui">Oui</button><button id="non">Annuler</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={get:k=>{try{return localStorage.getItem('noel26-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('noel26-'+k,v)}catch{}}};
+const key=decodeURIComponent(location.hash.slice(1))||mem.get('key')||'';if(key)mem.set('key',key);
+const D=[['2026-12-22','Mar 22','Mardi 22 décembre'],['2026-12-23','Mer 23','Mercredi 23 décembre'],['2026-12-24','Jeu 24','Jeudi 24, le réveillon'],['2026-12-25','Ven 25','Vendredi 25, Noël'],['2026-12-26','Sam 26','Samedi 26, le départ']];
+const M=[['matin','Matin'],['midi','Midi'],['aprem','Après-midi'],['soir','Soir']];
+const n=new Date(),today=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+let S=null,me=+mem.get('moi')||0,tab=D.some(d=>d[0]===today)?today:D[0][0],busy=false,tt;
+const P=id=>S.people.find(p=>p.id===id),adults=()=>S.people.filter(p=>!p.kid);
+const load=id=>S.tasks.reduce((a,t)=>a+(t.who.some(w=>w.id===id)?t.pts:0),0);
+const free=t=>Math.max(0,t.need-t.who.filter(w=>P(w.id)&&!P(w.id).kid).length);
+const goal=()=>adults().length?Math.round(S.tasks.reduce((a,t)=>a+t.pts*t.need,0)/adults().length):0;
+const pl=(k,w)=>k+' '+w+(k>1?'s':'');
+function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)}
+function ask(m){return new Promise(r=>{$('dtxt').textContent=m;const d=$('dlg');let v=false;$('oui').onclick=()=>{v=true;d.close()};$('non').onclick=()=>d.close();d.onclose=()=>r(v);d.showModal()})}
+async function api(b){
+  const r=await fetch('/api/noel',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key,...b})});
+  const j=await r.json().catch(()=>({error:'Pas de réponse, réessayez'}));if(!r.ok)throw Error(j.error);return j}
+function take(j){if(S&&j.rev<=S.rev)return false;S=j;return true}
+async function act(b,msg){if(busy)return false;busy=true;document.body.style.cursor='progress';
+  try{take(await api(b));draw();if(msg)toast(msg);return true}
+  catch(e){toast(e.message==='cle'?'Lien incomplet':e instanceof TypeError?'Pas de connexion':e.message);refresh(true);return false}
+  finally{busy=false;document.body.style.cursor=''}}
+async function refresh(fresh){try{if(take(await api({do:'get',fresh:!!fresh})))draw()}catch(e){if(!S)$('main').innerHTML=`<h2>${e.message==='cle'?'Lien incomplet':'Impossible de charger'}</h2><p class="sub">${e.message==='cle'?'Rouvre le lien reçu dans le groupe de famille, en entier.':'Vérifie ta connexion, puis recharge la page.'}</p>`}}
+function row(t){
+  const mine=t.who.some(w=>w.id===me),kid=me&&P(me)?.kid,f=free(t),others=S.people.filter(p=>!t.who.some(w=>w.id===p.id)&&(p.kid||f)&&p.id!==me);
+  return `<div class="t${t.done?' fait':''}"><div class="h"><strong>${esc(t.title)}</strong><small>${pl(t.pts,'point')}</small></div>
+  <div class="who">${t.who.filter(w=>P(w.id)).map(w=>`<button class="chip${w.id===me?' moi':''}" data-a="leave" data-t="${t.id}" data-p="${w.id}" aria-label="Retirer ${esc(P(w.id).name)}">${esc(P(w.id).name)}</button>`).join('')}${f&&!t.done?`<span class="libre">${pl(f,'place')} libre${f>1?'s':''}</span>`:''}</div>
+  <div class="acts">${t.done?`<button data-a="undone" data-t="${t.id}">Pas encore fait</button>`:`${mine?`<button data-a="done" data-t="${t.id}" class="ok">C'est fait</button>`:(f||kid)?`<button class="main" data-a="join" data-t="${t.id}">${kid?"J'aide":"Je m'en charge"}</button>`:`<button data-a="done" data-t="${t.id}" class="ok">C'est fait</button>`}${others.length?`<select data-a="other" data-t="${t.id}" aria-label="Inscrire quelqu'un d'autre"><option value="">Inscrire…</option>${others.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>`:''}`}</div></div>`}
+function dayView(){const d=D.find(x=>x[0]===tab),ts=S.tasks.filter(t=>t.day===tab),o=ts.filter(t=>!t.done).reduce((a,t)=>a+free(t),0);
+  return `<h2>${d[2]}</h2><p class="sub">${o?pl(o,'place')+' à prendre':'Tout est pris, bravo'}</p>`+M.map(([k,l])=>{const x=ts.filter(t=>t.slot===k);return x.length?`<h3>${l}</h3>`+x.map(row).join(''):''}).join('')}
+function meView(){if(!P(me))return '<h2>Mes tâches</h2><p class="sub">Choisis ton prénom tout en haut.</p>';
+  const ts=S.tasks.filter(t=>t.who.some(w=>w.id===me));if(!ts.length)return '<h2>Mes tâches</h2><p class="sub">Rien pour le moment. Ouvre un jour et prends ce qui te plaît.</p>';
+  return '<h2>Mes tâches</h2>'+D.map(d=>{const x=M.flatMap(([k])=>ts.filter(t=>t.day===d[0]&&t.slot===k));return x.length?`<h3>${d[2]}</h3>`+x.map(row).join(''):''}).join('')}
+function eqView(){const a=adults().map(p=>[p,load(p.id)]).sort((x,y)=>y[1]-x[1]),mx=Math.max(goal(),1,...a.map(x=>x[1])),o=S.tasks.filter(t=>!t.done).reduce((s,t)=>s+free(t),0),au=S.tasks.some(t=>!t.done&&t.who.some(w=>w.auto)),k=S.people.filter(p=>p.kid);
+  return `<h2>Le partage</h2><p class="sub">Part équitable : environ ${pl(goal(),'point')} par adulte. Une grosse cuisine vaut 3 ou 4 points, mettre la table 1.</p><div style="margin-top:16px">${a.map(([p,v])=>`<div class="eq${p.id===me?' moi':''}"><span>${esc(p.name)}</span><div><i style="width:${v/mx*100}%"></i></div><b>${v}</b></div>`).join('')}</div>${k.length?`<p class="sub">Les enfants aident quand ils veulent, sans compter : ${k.map(p=>esc(p.name)).join(', ')}.</p>`:''}
+  <div class="box"><h3>Compléter automatiquement</h3><p>${o?`Il reste ${pl(o,'place')}. Elles iront à ceux qui ont le moins de points. Les choix déjà faits ne bougent pas.`:'Toutes les places sont prises.'}</p><div class="acts"><button class="main" data-a="share"${o?'':' disabled'}>Répartir le reste</button>${au?'<button data-a="unshare">Annuler la répartition</button>':''}</div></div>`}
+function gView(){return `<h2>Gérer</h2>
+  <form id="fp"><h3>Ajouter une personne</h3><label>Prénom<input id="pn" maxlength="30" required autocomplete="off"></label><label class="ck"><input type="checkbox" id="pk">C'est un enfant</label><button class="main">Ajouter</button></form>
+  <form id="ft"><h3>Ajouter une tâche</h3><label>Tâche<input id="tn" maxlength="80" required autocomplete="off"></label><div class="two"><label>Jour<select id="td">${D.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('')}</select></label><label>Moment<select id="ts">${M.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select></label><label>Personnes<select id="tk">${[1,2,3,4,5,6].map(i=>`<option>${i}</option>`).join('')}</select></label><label>Effort<select id="tp"><option value="1">1, léger</option><option value="2">2, moyen</option><option value="3">3, costaud</option><option value="4">4, énorme</option></select></label></div><button class="main">Ajouter</button></form>
+  <h3>Les ${S.people.length} participants</h3><div id="plist">${S.people.map(p=>`<div class="t"><div class="h"><strong>${esc(p.name)}</strong><small>${p.kid?'enfant':'adulte'}</small></div><div class="acts" style="margin-top:8px"><button data-a="kid" data-p="${p.id}">Passer en ${p.kid?'adulte':'enfant'}</button><button data-a="delp" data-p="${p.id}">Retirer</button></div></div>`).join('')}</div>
+  <h3>Supprimer une tâche</h3><div class="acts"><select id="dt" style="max-width:100%;flex:1 1 220px" aria-label="Tâche à supprimer"><option value="">Choisir…</option>${D.map(d=>`<optgroup label="${d[1]}">${S.tasks.filter(t=>t.day===d[0]).map(t=>`<option value="${t.id}">${esc(t.title)} (${M.find(m=>m[0]===t.slot)[1].toLowerCase()})</option>`).join('')}</optgroup>`).join('')}</select><button data-a="delt">Supprimer</button></div>`}
+let drawn='';
+function draw(force){
+  if(!S)return;if(me&&!P(me))me=0;
+  $('moi').innerHTML='<option value="">Je suis…</option>'+[...S.people].sort((a,b)=>a.name.localeCompare(b.name,'fr')).map(p=>`<option value="${p.id}"${p.id===me?' selected':''}>${esc(p.name)}</option>`).join('');
+  const p=P(me),l=p&&load(me),g=goal();
+  $('score').innerHTML=!p?'Choisis ton prénom pour commencer.':p.kid?`<b>${pl(S.tasks.filter(t=>t.who.some(w=>w.id===me)).length,'coup')} de main</b>, merci ${esc(p.name)} !`:`<b>${l} sur ${pl(g,'point')}</b> ${l>=g?', ta part est faite':', encore '+(g-l)}<div class="bar"><i style="width:${Math.min(100,g?l/g*100:0)}%"></i></div>`;
+  $('nav').innerHTML=[['moi','Mes tâches'],...D.map(d=>[d[0],d[1]]),['part','Partage'],['gerer','Gérer']].map(x=>`<button data-tab="${x[0]}" aria-pressed="${x[0]===tab}">${x[1]}</button>`).join('');
+  // Ne pas effacer un formulaire en cours de saisie lors d'une mise à jour en arrière-plan.
+  if(!force&&tab==='gerer'&&drawn==='gerer'&&($('pn').value||$('tn').value))return;
+  $('main').innerHTML=tab==='moi'?meView():tab==='part'?eqView():tab==='gerer'?gView():dayView();drawn=tab}
+$('moi').onchange=e=>{me=+e.target.value;mem.set('moi',me||'');draw()};
+$('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;const x=$('nav').scrollLeft;draw(true);$('nav').scrollLeft=x;$('nav').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'});const y=document.querySelector('nav').offsetTop;if(scrollY>y)scrollTo(0,y)};
+$('main').onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,t=+b.dataset.t,p=+b.dataset.p;
+  if(a==='join'){if(!me){toast("Choisis d'abord ton prénom");scrollTo({top:0,behavior:'smooth'});$('moi').focus();return}act({do:'join',task:t,person:me},'Merci !')}
+  if(a==='leave'&&await ask(p===me?'Te retirer de cette tâche ?':`Retirer ${P(p).name} de cette tâche ?`))act({do:'leave',task:t,person:p});
+  if(a==='done')act({do:'done',task:t,on:true},'Bravo !');
+  if(a==='undone')act({do:'done',task:t,on:false});
+  if(a==='share'&&await ask('Attribuer toutes les places libres, au plus équitable ?'))act({do:'share'},'Tout est réparti');
+  if(a==='unshare'&&await ask('Libérer les places attribuées automatiquement ?'))act({do:'unshare'});
+  if(a==='kid')act({do:'editPerson',person:p,kid:!P(p).kid});
+  if(a==='delp'&&await ask(`Retirer ${P(p).name} de la liste et de ses tâches ?`))act({do:'delPerson',person:p});
+  if(a==='delt'){const i=+$('dt').value;if(i&&await ask(`Supprimer « ${S.tasks.find(x=>x.id===i).title} » ?`))act({do:'delTask',task:i},'Tâche supprimée')}};
+$('main').onchange=e=>{const s=e.target.closest('select[data-a=other]');if(s&&s.value)act({do:'join',task:+s.dataset.t,person:+s.value},P(+s.value).name+' est inscrit(e)')};
+$('main').onsubmit=async e=>{e.preventDefault();
+  if(e.target.id==='fp'){const n=$('pn').value;if(await act({do:'addPerson',name:n,kid:$('pk').checked},n+' est dans la liste'))$('pn').value='',draw(true)}
+  if(e.target.id==='ft'&&await act({do:'addTask',title:$('tn').value,day:$('td').value,slot:$('ts').value,need:$('tk').value,pts:$('tp').value},'Tâche ajoutée'))$('tn').value='',draw(true)};
+const idle=()=>!document.hidden&&!busy&&document.activeElement?.tagName!=='SELECT';
+refresh(true);setInterval(()=>idle()&&refresh(),45000);document.addEventListener('visibilitychange',()=>idle()&&refresh());
+}</script></body></html>
