@@ -71,7 +71,7 @@ const store = {
   async read() {
     const r = await get(PATH, { access: 'private', useCache: false });
     if (!r || r.statusCode !== 200) return null;
-    return { s: JSON.parse(await new Response(r.stream).text()), etag: r.blob.etag };
+    return { s: JSON.parse(await new Response(r.stream).text()), etag: r.blob.etag.replace(/^W\//, '') };
   },
   write: (s, etag) => put(PATH, JSON.stringify(s), {
     access: 'private', contentType: 'application/json', addRandomSuffix: false,
@@ -107,6 +107,7 @@ export async function POST(request) {
       r.s.rev++;
       try { await store.write(r.s, r.etag); } catch (e) {
         if (!(e instanceof BlobPreconditionFailedError)) throw e;
+        console.warn('conflit', i, r.etag, e.message);
         await new Promise(f => setTimeout(f, 80 + Math.random() * 250)); continue;
       }
       cache = { s: r.s, at: Date.now() };
